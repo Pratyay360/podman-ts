@@ -1,0 +1,8 @@
+[tools]
+node = "latest"
+bun = "latest"
+biome = "latest"
+prettier = "latest"
+
+[deps]
+bun = { auto = true }

@@ -1,11 +1,10 @@
 # podman-ts
+
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Pratyay360/podman-ts)
 
 [mintlify_docs](https://mintlify.wiki/Pratyay360/podman-ts)
 
-
 [![zread](https://img.shields.io/badge/Ask_Zread-_.svg?style=for-the-badge&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff)](https://zread.ai/Pratyay360/podman-ts)
-
 
 TypeScript/Bun bindings for the Podman RESTful API (libpod). This library provides a high-level, type-safe interface for managing containers, images, pods, networks, volumes, secrets, manifests, quadlets, and more.
 
@@ -28,16 +27,16 @@ const client = new PodmanClient();
 
 const containers = await client.containers.list({ all: true });
 for (const container of containers) {
-  console.log(`${container.id} - ${container.name} (${container.status})`);
+	console.log(`${container.id} - ${container.name} (${container.status})`);
 }
 
 const image = await client.images.pull("docker.io/library/nginx:latest");
 console.log(`Pulled: ${image.tags.join(", ")}`);
 
 const container = await client.containers.create({
-  image: "nginx",
-  name: "my-nginx",
-  portMappings: [{ container_port: 80, host_port: 8080 }],
+	image: "nginx",
+	name: "my-nginx",
+	portMappings: [{ container_port: 80, host_port: 8080 }],
 });
 await container.start();
 
@@ -52,10 +51,10 @@ await container.remove();
 
 ```typescript
 const client = new PodmanClient({
-  baseUrl: "http+unix:///run/user/1000/podman/podman.sock",
-  connection: "my-remote-machine",
-  version: "5.0.0",
-  timeout: 5000,
+	baseUrl: "http+unix:///run/user/1000/podman/podman.sock",
+	connection: "my-remote-machine",
+	version: "5.0.0",
+	timeout: 5000,
 });
 ```
 
@@ -228,7 +227,7 @@ There is no separate **`stream()`** method; use **`for await … of client.event
 ```typescript
 const logStream = await container.logs({ stream: true, follow: true });
 for await (const chunk of logStream) {
-  process.stdout.write(chunk + "\n");
+	process.stdout.write(chunk + "\n");
 }
 ```
 
@@ -236,8 +235,8 @@ for await (const chunk of logStream) {
 
 ```typescript
 for await (const line of client.events.list({ decode: true })) {
-  const event = line as Record<string, unknown>;
-  console.log(event);
+	const event = line as Record<string, unknown>;
+	console.log(event);
 }
 ```
 
@@ -247,13 +246,13 @@ for await (const line of client.events.list({ decode: true })) {
 import { NotFound, ImageNotFound, APIError } from "@pratyay360/podman-ts";
 
 try {
-  await client.images.get("non-existent-image");
+	await client.images.get("non-existent-image");
 } catch (err) {
-  if (err instanceof ImageNotFound) {
-    // missing image
-  } else if (err instanceof APIError) {
-    console.error(`${err.statusCode}: ${err.message}`);
-  }
+	if (err instanceof ImageNotFound) {
+		// missing image
+	} else if (err instanceof APIError) {
+		console.error(`${err.statusCode}: ${err.message}`);
+	}
 }
 ```
 
@@ -281,7 +280,6 @@ bun run build
 ```
 
 ## Release automation
-
 
 ## License
 
